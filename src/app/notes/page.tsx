@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { createClient } from '@/lib/supabase/client'
 import { createNote, deleteNote, updateNote } from './actions'
 
 export default async function NotesPage() {

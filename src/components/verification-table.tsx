@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { supabase } from "@/lib/supabase/client";
 
 type Property = {
   id: string;
@@ -17,10 +17,10 @@ type Props = { properties: Property[] };
 export default function VerificationTable({ properties }: Props) {
   const [processing, setProcessing] = useState<string | null>(null);
   const [refNo, setRefNo] = useState<{ [key: string]: string }>({});
-  const supabase = createClient();
 
   const handleVerify = async (propertyId: string, action: "verify" | "reject") => {
     setProcessing(propertyId + action);
+    if (!supabase) { alert("Supabase not configured"); setProcessing(null); return; }
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) { alert("Unauthorized"); setProcessing(null); return; }
 
