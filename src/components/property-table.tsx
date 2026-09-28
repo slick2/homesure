@@ -13,10 +13,9 @@ type Property = {
 
 type PropertyTableProps = {
   properties: Property[];
-  userRole: string;
 };
 
-export default function PropertyTable({ properties, userRole }: PropertyTableProps) {
+export default function PropertyTable({ properties }: PropertyTableProps) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full border text-sm">
@@ -42,7 +41,6 @@ export default function PropertyTable({ properties, userRole }: PropertyTablePro
               <td className="border p-2">{new Date(property.created_at).toLocaleDateString()}</td>
               <td className="border p-2">
                 <Link href={`/dashboard/properties/${property.id}`} className="text-blue-600 mr-2">View</Link>
-                {userRole === "admin" && <span className="text-xs text-gray-500">(Admin)</span>}
               </td>
             </tr>
           ))}
